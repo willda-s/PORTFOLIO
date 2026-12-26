@@ -1,0 +1,217 @@
+/* Colours come from the blue CV: royal blue, lavender, light grey.
+   light-dark() follows the system, or the choice made with the button (data-theme). */
+:root {
+	color-scheme: light dark;
+	--blue: #1d3fd8;
+	--navy: #10164a;
+	/* The large coloured areas: royal blue by day, midnight blue by night. */
+	--hero: light-dark(#1d3fd8, #141a52);
+	--panel: light-dark(#dcddea, #191c2e);
+	--lavender: #d6d7f6;
+	--bg: light-dark(#e9e9ec, #0f1018);
+	--ink: light-dark(#151515, #ececf4);
+	--soft: light-dark(#4a4a55, #a9abbd);
+	--accent: light-dark(#1d3fd8, #a9b2ff);
+	--line: light-dark(#c6c7d2, #2c2e3f);
+	--sans: 'Archivo Variable', system-ui, sans-serif;
+	--mono: 'JetBrains Mono Variable', ui-monospace, Menlo, monospace;
+	--gutter: max(5vw, 20px);
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+html {
+	scroll-padding-top: 24px;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	display: flex;
+	flex-direction: column;
+	min-height: 100svh;
+	margin: 0;
+	background: var(--bg);
+	color: var(--ink);
+	font: 17px/1.6 var(--sans);
+	overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+dl,
+dd,
+pre,
+figure {
+	margin: 0;
+	padding: 0;
+}
+
+ul {
+	list-style: none;
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+	line-height: 1.08;
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: clamp(2.2rem, 5vw, 3.4rem);
+	font-weight: 750;
+	letter-spacing: -0.02em;
+	color: var(--accent);
+}
+
+p {
+	max-width: 62ch;
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+	text-underline-offset: 0.2em;
+	text-decoration-thickness: 1px;
+}
+
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* max-width includes the gutters: they are added back so the content is 1240px wide. */
+.wrap {
+	width: 100%;
+	max-width: calc(1240px + 2 * var(--gutter));
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+.section {
+	padding-block: clamp(56px, 8vw, 112px);
+}
+
+.button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 22px;
+	border: 2px solid currentColor;
+	font-weight: 650;
+	text-decoration: none;
+}
+
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.skip {
+	position: absolute;
+	left: -999px;
+	z-index: 2;
+	padding: 12px 20px;
+	background: #fff;
+	color: var(--blue);
+}
+
+.skip:focus {
+	left: 12px;
+	top: 12px;
+}
+
+/* Entrances played when a page opens. --i is the rank of the element in the sequence. */
+.enter {
+	animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+/* A title that slides up from behind an invisible edge. The padding leaves room for the "p" and "j". */
+.mask {
+	overflow: clip;
+	padding-block: 0.12em;
+	margin-block: -0.12em;
+}
+
+.mask > span {
+	display: block;
+	animation: slide 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+	animation-delay: calc(var(--i, 0) * 110ms);
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(26px);
+	}
+}
+
+@keyframes slide {
+	from {
+		transform: translateY(125%);
+	}
+}
+
+/* Change of page: a short fade. Named elements (menu, project picture) move to their new place. */
+::view-transition-old(root) {
+	animation-duration: 0.16s;
+}
+
+::view-transition-new(root) {
+	animation-duration: 0.28s;
+}
+
+::view-transition-group(*) {
+	animation-duration: 0.45s;
+	animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Change of theme: only the circle drawn by ThemeToggle.svelte, over the whole page. */
+.theme-change * {
+	view-transition-name: none !important;
+}
+
+.theme-change::view-transition-old(root),
+.theme-change::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
