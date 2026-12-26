@@ -52,4 +52,4 @@ Chaque texte est une paire `{ fr, en }`, écrite au même endroit : TypeScript s
 
 ## Mettre en ligne
 
-Sur Vercel : importer le dépôt GitHub, sans rien régler. Le site est prévu pour la racine d'un domaine.
+Sur Vercel : importer le dépôt GitHub. Les réglages sont dans `vercel.json` (dossier `build`, adresses sans `.html`). Chaque `git push` met le site à jour. Le site est prévu pour la racine d'un domaine.
