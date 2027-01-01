@@ -233,12 +233,12 @@ export const projects: Project[] = [
 			width: 1600,
 			height: 854,
 			alt: {
-				fr: 'Un sentier de montagne la nuit, dessiné en caractères ASCII, avec des lampadaires, des étoiles et une comète.',
-				en: 'A mountain path at night, drawn with ASCII characters, with street lamps, stars and a comet.'
+				fr: 'Un champ de tournesols la nuit, dessiné en caractères, sous un ciel étoilé où brillent la Voie lactée et une galaxie spirale violette.',
+				en: 'A field of sunflowers at night, drawn with characters, under a starry sky with the Milky Way and a purple spiral galaxy.'
 			},
 			caption: {
-				fr: 'Capture du jeu, dans la montagne, au passage d’une comète (image éclaircie).',
-				en: 'Screenshot of the game, in the mountains, as a comet goes by (brightened).'
+				fr: 'Capture du jeu, dans le champ de tournesols, éclairé par la voix.',
+				en: 'Screenshot of the game, in the sunflower field, lit by the voice.'
 			}
 		}
 	},
