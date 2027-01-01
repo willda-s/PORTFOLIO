@@ -173,12 +173,16 @@ export const projects: Project[] = [
 		},
 		description: [
 			{
-				fr: 'Sylve part d’une question simple : peut-on créer une ambiance avec du texte ? Le joueur traverse une prairie, une sapinière, un lac puis une montagne. Trois chemins d’environ quinze minutes mènent chacun à une fin différente.',
-				en: 'Sylve starts from a simple question: can text create an atmosphere? The player crosses a meadow, a fir forest, a lake and then a mountain. Three paths of about fifteen minutes each lead to a different ending.'
+				fr: 'Sylve part d’une question simple : peut-on créer une ambiance avec du texte ? Le joueur suit un sentier de nuit et traverse une prairie, une sapinière, un lac, une grotte puis une montagne. En route, un cerf de lumière peut l’inviter à changer de chemin, vers des champs de tournesols ou vers un sommet enneigé.',
+				en: 'Sylve starts from a simple question: can text create an atmosphere? The player follows a trail at night, through a meadow, a fir forest, past a lake, through a cave and up a mountain. On the way, a stag made of light may invite them to take another path, towards fields of sunflowers or a snowy summit.'
 			},
 			{
-				fr: 'J’ai choisi de ne pas utiliser de moteur de jeu. Tout est écrit en JavaScript, sans bibliothèque : le rendu, la génération du monde, le vent, les animaux et les sons. Cela représente aujourd’hui environ 12 000 lignes, réparties en une cinquantaine de modules documentés.',
-				en: 'I chose not to use a game engine. Everything is written in JavaScript, with no library: rendering, world generation, wind, animals and sounds. It now adds up to about 12,000 lines, split into some fifty documented modules.'
+				fr: 'Chaque chemin dure environ quinze minutes et mène à sa propre fin : un lever de soleil vu d’une tour de guet, une vue du ciel où s’allument les endroits où l’on a chanté, ou la vie entière d’une galaxie en moins de deux minutes.',
+				en: 'Each path takes about fifteen minutes and leads to its own ending: a sunrise seen from a watchtower, a view from the sky where every place you sang lights up, or the whole life of a galaxy in less than two minutes.'
+			},
+			{
+				fr: 'J’ai choisi de ne pas utiliser de moteur de jeu. Tout est écrit en JavaScript, sans bibliothèque : le rendu, la génération du monde, le vent, les animaux, la musique et les sons. Cela représente aujourd’hui environ 15 000 lignes, réparties en une soixantaine de modules documentés.',
+				en: 'I chose not to use a game engine. Everything is written in JavaScript, with no library: rendering, world generation, wind, animals, music and sounds. It now adds up to about 15,000 lines, split into some sixty documented modules.'
 			}
 		],
 		sections: [
@@ -186,10 +190,17 @@ export const projects: Project[] = [
 				title: BUILT,
 				items: [
 					{
-						title: { fr: 'Un moteur de lancer de rayons', en: 'A ray casting engine' },
+						title: { fr: 'Un moteur 3D fait de caractères', en: 'A 3D engine made of characters' },
 						text: {
-							fr: 'Pour chaque case de l’écran, un rayon part du regard du joueur jusqu’au premier obstacle. La matière touchée, sa distance et la lumière qu’elle reçoit donnent un caractère et une couleur.',
-							en: 'For each cell of the screen, a ray leaves the player’s eyes until it meets an obstacle. The material it hits, its distance and the light it receives give a character and a colour.'
+							fr: 'Les troncs, les feuilles, l’herbe et l’eau sont de vraies formes en 3D, dessinées par la carte graphique avec WebGPU. Leur surface est couverte de caractères, choisis selon la matière et la lumière, dont la taille s’adapte à la distance. Une brume lisse donne la profondeur.',
+							en: 'Trunks, leaves, grass and water are real 3D shapes, drawn by the graphics card with WebGPU. Their surface is covered with characters, chosen according to the material and the light, whose size adapts to the distance. A smooth mist gives depth.'
+						}
+					},
+					{
+						title: { fr: 'Du lancer de rayons à la 3D', en: 'From ray casting to 3D' },
+						text: {
+							fr: 'Mon premier moteur lance un rayon par case de l’écran et affiche un caractère pour ce qu’il touche. Il fonctionne aussi sans WebGPU : plusieurs web workers se partagent alors l’image. Le moteur 3D, dont le développement s’achève, doit le remplacer.',
+							en: 'My first engine casts one ray per cell of the screen and displays a character for what it hits. It also works without WebGPU: several web workers then share the image. The 3D engine, now close to completion, is meant to replace it.'
 						}
 					},
 					{
@@ -200,13 +211,10 @@ export const projects: Project[] = [
 						}
 					},
 					{
-						title: {
-							fr: 'Un calcul réparti selon la machine',
-							en: 'Work shared according to the machine'
-						},
+						title: { fr: 'Un ciel qui répond', en: 'A sky that responds' },
 						text: {
-							fr: 'Si le navigateur propose WebGPU, les rayons sont calculés par la carte graphique. Sinon, plusieurs web workers se partagent les lignes de l’image. La qualité s’ajuste seule pour garder un mouvement fluide.',
-							en: 'If the browser supports WebGPU, the graphics card computes the rays. Otherwise, several web workers share the rows of the image. Quality adjusts on its own to keep the movement smooth.'
+							fr: 'Des milliers d’étoiles, la Voie lactée et une galaxie qui tourne lentement se dévoilent peu à peu quand on chante. Des comètes et des étoiles filantes passent, et le ciel se reflète dans les lacs.',
+							en: 'Thousands of stars, the Milky Way and a slowly turning galaxy are gradually revealed as you sing. Comets and shooting stars go by, and the sky is reflected in the lakes.'
 						}
 					},
 					{
@@ -214,6 +222,13 @@ export const projects: Project[] = [
 						text: {
 							fr: 'Arbres, fleurs et rochers ne sont stockés nulle part : ils sont recalculés à partir d’une même graine. Chaque worker obtient donc exactement la même forêt, sans échanger de données.',
 							en: 'Trees, flowers and rocks are not stored anywhere: they are recomputed from one seed. Each worker therefore gets exactly the same forest, without exchanging data.'
+						}
+					},
+					{
+						title: { fr: 'Une musique sans fichier audio', en: 'Music without audio files' },
+						text: {
+							fr: 'Le vent, les animaux et les six morceaux du jeu sont fabriqués par le code, avec Web Audio. Chaque morceau est lié à un moment du voyage.',
+							en: 'The wind, the animals and the six pieces of music are produced by the code, with Web Audio. Each piece belongs to a moment of the journey.'
 						}
 					},
 					{
@@ -226,7 +241,7 @@ export const projects: Project[] = [
 				]
 			}
 		],
-		stack: ['JavaScript', 'WebGPU', 'WGSL', 'Web Workers', 'Electron'],
+		stack: ['JavaScript', 'WebGPU', 'WGSL', 'Web Audio', 'Web Workers', 'Electron'],
 		cover: {
 			kind: 'image',
 			src: { fr: sylve, en: sylve },
